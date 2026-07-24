@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Seznam pro Ježíška</title>
+<meta name="description" content="Napiš si vlastní seznam přání pro Ježíška a vytiskni si ho jako hezký dopis.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🎄</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@400;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div id="snow" aria-hidden="true"></div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <p class="eyebrow">✨ 24. prosince se blíží ✨</p>
+    <h1>🎄 Seznam pro Ježíška 🎁</h1>
+    <p class="subtitle">Napiš si, co bys chtěl(a) najít pod stromečkem!</p>
+  </div>
+</header>
+
+<main class="container">
+
+  <section class="card name-card">
+    <label for="child-name">Jak se jmenuješ?</label>
+    <input type="text" id="child-name" placeholder="Napiš sem své jméno…" maxlength="40">
+  </section>
+
+  <section class="card form-card">
+    <h2>Přidat nové přání</h2>
+    <form id="wish-form">
+      <div class="field">
+        <label for="wish-text">Co si přeješ? *</label>
+        <input type="text" id="wish-text" placeholder="Např. stavebnice LEGA, kolo, plyšák…" required maxlength="120">
+      </div>
+
+      <div class="field">
+        <label>Jak moc to chceš?</label>
+        <div class="stars-input" id="stars-input" role="radiogroup" aria-label="Jak moc to chceš">
+          <button type="button" class="star-btn" data-value="1" role="radio" aria-checked="false" aria-label="1 hvězdička">⭐</button>
+          <button type="button" class="star-btn" data-value="2" role="radio" aria-checked="false" aria-label="2 hvězdičky">⭐</button>
+          <button type="button" class="star-btn" data-value="3" role="radio" aria-checked="false" aria-label="3 hvězdičky">⭐</button>
+          <button type="button" class="star-btn" data-value="4" role="radio" aria-checked="false" aria-label="4 hvězdičky">⭐</button>
+          <button type="button" class="star-btn" data-value="5" role="radio" aria-checked="false" aria-label="5 hvězdiček">⭐</button>
+        </div>
+        <input type="hidden" id="wish-priority" value="3">
+      </div>
+
+      <div class="field-row">
+        <div class="field">
+          <label for="wish-link">Odkaz na dárek <span class="optional">(nepovinné)</span></label>
+          <input type="url" id="wish-link" placeholder="https://…">
+        </div>
+
+        <div class="field">
+          <label for="wish-image-url">Obrázek – adresa <span class="optional">(nepovinné)</span></label>
+          <input type="url" id="wish-image-url" placeholder="https://…/obrazek.jpg">
+        </div>
+      </div>
+
+      <div class="field">
+        <label for="wish-image-file">Nebo nahraj obrázek z počítače <span class="optional">(nepovinné)</span></label>
+        <input type="file" id="wish-image-file" accept="image/*">
+      </div>
+
+      <div class="image-preview" id="image-preview" hidden>
+        <img id="image-preview-img" alt="Náhled obrázku">
+        <button type="button" id="image-preview-remove" aria-label="Odebrat obrázek">✕</button>
+      </div>
+
+      <button type="submit" class="btn btn-primary">🎁 Přidat na seznam</button>
+    </form>
+  </section>
+
+  <section class="list-section">
+    <div class="list-header">
+      <h2>Můj seznam přání</h2>
+      <div class="list-actions">
+        <button type="button" id="print-btn" class="btn btn-gold">🖨️ Vytisknout dopis Ježíškovi</button>
+        <button type="button" id="clear-btn" class="btn btn-ghost">🗑️ Smazat vše</button>
+      </div>
+    </div>
+
+    <ul id="wish-list" class="wish-list"></ul>
+
+    <p id="empty-state" class="empty-state">Tvůj seznam je zatím prázdný! Napiš výše, co si přeješ od Ježíška. 🎄</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <p>Vytvořeno s ❤️ na Vánoce · Tvůj seznam se ukládá jen v tomto prohlížeči</p>
+</footer>
+
+<!-- Print-only view -->
+<div id="print-view" class="print-view">
+  <div class="letter">
+    <div class="letter-header">
+      <p class="letter-place">Na severním pólu, u Ježíška</p>
+      <p class="letter-date" id="print-date"></p>
+    </div>
+    <p class="letter-greeting">Milý Ježíšku,</p>
+    <p class="letter-intro" id="print-intro">jmenuji se <strong>___</strong> a letos si moc přeji:</p>
+    <ol class="letter-list" id="print-list"></ol>
+    <p class="letter-closing">Moc děkuji a budu na Tebe i sobíky myslet! 🦌<br>Mám Tě moc rád(a).</p>
+    <p class="letter-signature" id="print-signature">Tvůj/tvoje ___</p>
+    <div class="letter-decor">❄️ 🎄 ⭐ 🎁 ❄️</div>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
